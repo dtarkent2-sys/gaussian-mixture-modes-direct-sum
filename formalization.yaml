@@ -21,13 +21,6 @@ classification:
   msc2020: ["62E10", "26B25"]
 
 sources:
-  - title: "Direct-sum closure and higher-dimensional lower bounds for modes of equal-weight Gaussian mixtures"
-    type: original-proof
-    relationship: other
-    note: >-
-      These statements were developed in the Lean project and are described
-      in the accompanying manuscript, Theorem 1.1(a)-(l). Priority is
-      unestablished.
   - title: "Maximum number of modes of Gaussian mixtures"
     authors: ["Carlos Améndola", "Alexander Engström", "Christian Haase"]
     id: "https://arxiv.org/abs/1702.05066v3"
@@ -53,10 +46,28 @@ sources:
     id: "https://arxiv.org/abs/2608.01776v2"
     type: paper
     location: "Theorem 1"
-    relationship: background
+    relationship: independently-proves
     note: >-
-      Prior counterexample at k = 3; the k = 3 seed here recovers the same
-      numerical bound. The proofs do not assume this paper.
+      Earlier seven-mode planar result for three components. The k = 3 seed
+      here is an independent symmetric ridge construction with certified
+      balls proving the same seven-mode bound; it does not assume or reuse
+      the Kabata-Matsumoto-Okuno family.
+  - title: "Triple concurrence and the failure of the planar Gaussian mixture mode conjecture"
+    authors: ["David Tarkenton"]
+    type: preprint
+    location: "Twenty modes from five components"
+    relationship: independently-proves
+    note: >-
+      Preprint, 2026. It records a five-component pentagonal construction
+      with twenty modes (rational near-pentagon normals, offset 25/16, and a
+      15-disc-plus-lift argument). The formalized k = 5 seed here is a
+      different construction: exact regular-pentagon normals, offset 313/200,
+      shift 30, M = 5 * 10^10, with four 5-point orbits of certified balls,
+      and independently re-proves the twenty-mode count without assuming the
+      preprint. Original contributions of this submission: the direct-sum
+      closure (additive components, multiplicative certified modes), the
+      dimension-lift closure, the certified-ball treatment of the three
+      planar seeds, and the derived infinite families and finite records.
   - title: "Bounds on the number of modes of a Gaussian mixture density"
     authors: ["H. D. Nguyen"]
     id: "https://arxiv.org/abs/2605.15531"
@@ -87,22 +98,37 @@ related_formalizations: []
 
 status:
   scope: >-
-    Twelve existence statements about certified modes of equal-weight
-    Gaussian mixtures with arbitrary positive definite precision matrices:
-    direct-sum closure, dimension lifting, three planar seeds, two infinite
-    families, and four finite records. Lower bounds only; no upper bounds
-    and no claim of an exact maximum.
+    Five statements assert certified modes (HasCertifiedModes): direct-sum
+    closure, dimension lifting, and three planar seeds (k = 2 with 3 modes,
+    k = 3 with 7 modes, k = 5 with 20 modes), each mode coming with a
+    pairwise disjoint ball carrying strong concavity and strict maximality.
+    Seven statements assert lower bounds on the number of distinct strict
+    local maxima (HasAtLeastModes): two infinite families (7^r modes in
+    dimensions 2r and 2r+1 on 3r components, and 20^r modes in dimension 2r
+    on 5r components) and four finite records (3,5,20), (4,5,21), (4,6,49)
+    and (4,10,400). Their proofs construct certified modes, but the
+    statements themselves require only distinct strict local maxima. Lower
+    bounds only; no upper bounds and no claim of an exact maximum. Original
+    contributions: the direct-sum and lift closure rules with explicit
+    certificates, the certified-ball treatment of the three planar seeds,
+    and the derived infinite families and finite records.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
 
 fidelity:
   divergences: >-
-    The Lean targets count distinct strict local maxima through an injection
-    with certified balls (HasCertifiedModes). The comparison with the
-    Sturmfels conjectured count, the bounds L_bin and L_pp of Nguyen, the
-    tables, figures, asymptotic remarks and historical discussion are
-    outside the formal statements.
+    The five certificate targets use HasCertifiedModes: distinct points with
+    pairwise disjoint balls carrying strong concavity and strict maximality.
+    The seven mode-count targets use HasAtLeastModes: existence of distinct
+    strict local maxima, with no concavity or nonzero-curvature hypothesis;
+    a strict local maximum can have zero curvature, so its existence alone
+    does not supply a strongly concave ball. Their proofs pass through
+    certified constructions, but that implication is not part of their
+    statements. The comparison with the Sturmfels conjectured count, the
+    bounds L_bin and L_pp of Nguyen (including the range-limited numerical
+    comparisons), the tables, figures, asymptotic remarks and historical
+    discussion are outside the formal statements.
 
 review:
   status: agent-reviewed

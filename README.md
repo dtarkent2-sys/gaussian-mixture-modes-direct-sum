@@ -2,7 +2,7 @@
 
 **David Tarkenton** · December 2026
 
-**[Read the paper (PDF, 24 pages)](paper.pdf)** · [Lean statements](Challenge.lean) · [Proofs](Main.lean)
+**Manuscript:** David Tarkenton, *Direct-Sum Closure and Higher-Dimensional Lower Bounds for Modes of Equal-Weight Gaussian Mixtures*, December 2026 (not included in this snapshot) · [Lean statements](Challenge.lean) · [Proofs](Main.lean)
 
 Lean 4.35.0 · Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` · [Code license (Apache-2.0)](LICENSE)
 
@@ -57,8 +57,14 @@ the conjecture of Sturmfels recorded by
 [Pang](https://arxiv.org/abs/2612.22240) proves unconditional dimension growth
 and a binomial lower bound in every dimension, and
 [Kabata, Matsumoto and Okuno](https://arxiv.org/abs/2608.01776v2) previously
-gave an explicit seven-mode planar example for three components. The proofs
-here do not assume any of these papers.
+gave an explicit seven-mode planar example for three components. David
+Tarkenton's preprint *Triple concurrence and the failure of the planar Gaussian
+mixture mode conjecture* (2026) gives a five-component pentagonal construction
+with twenty modes. The $k=3$ and $k=5$ seeds here are independent certified
+constructions achieving the same counts. The proofs here do not assume any of
+these papers. Original contributions of this submission are the direct-sum and
+lift closure rules with explicit certificates, the certified-ball treatment of
+the three planar seeds, and the derived infinite families and finite records.
 
 ## Reproduce the checks
 
@@ -86,5 +92,5 @@ Agent and Proof Finder (an AI proof campaign with an adversarial AI manuscript
 referee). No independent human peer review is claimed. See
 [formalization.yaml](formalization.yaml) for attribution, sources and scope.
 
-The [Apache-2.0 license](LICENSE) covers the Lean project. It does not extend
-to the [manuscript](paper.pdf).
+The [Apache-2.0 license](LICENSE) covers the entire submitted snapshot. The
+manuscript is cited above but is not included in this snapshot.

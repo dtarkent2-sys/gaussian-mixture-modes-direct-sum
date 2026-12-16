@@ -79,7 +79,8 @@ theorem seed_2d_k3 : HasCertifiedModes 2 3 7 := by
 theorem seed_2d_k5 : HasCertifiedModes 2 5 20 := by
   sorry
 
-/-- Infinite Higher-Dimensional Families and Finite Records Beating Nguyen (2026). -/
+/-- For every r ≥ 1, there is an equal-weight Gaussian mixture in dimension 2r
+with 3r components and at least 7^r distinct strict local maxima. -/
 theorem gmm_modes_even_dim_7_pow (r : ℕ) (hr : 1 ≤ r) :
     ∃ M : EqualWeightGMM (2 * r) (3 * r), HasAtLeastModes (gmmDensity M) (7 ^ r) := by
   sorry
