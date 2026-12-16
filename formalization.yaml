@@ -1,0 +1,152 @@
+version: "v0.4"
+
+project:
+  name: "Direct-Sum Closure and Higher-Dimensional Lower Bounds for Modes of Equal-Weight Gaussian Mixtures"
+  description: >-
+    Certified-mode closure rules for equal-weight Gaussian mixtures: a direct
+    sum combines certified mixtures in dimensions d1 and d2 into one in
+    dimension d1+d2 with k1+k2 components and m1*m2 certified modes, and a
+    one-coordinate lift raises the dimension by one without changing the
+    component or mode count. Three certified planar seeds (k=2 with 3 modes,
+    k=3 with 7 modes, k=5 with 20 modes) then give 7^r modes in dimensions
+    2r and 2r+1 on 3r components and 20^r modes in dimension 2r on 5r
+    components for every r >= 1, together with the finite records (3,5,20),
+    (4,5,21), (4,6,49) and (4,10,400).
+  authors: ["David Tarkenton"]
+  license: Apache-2.0
+  responsible_maintainers: ["David Tarkenton"]
+
+classification:
+  arxiv: [math.ST, math.CA]
+  msc2020: ["62E10", "26B25"]
+
+sources:
+  - title: "Direct-sum closure and higher-dimensional lower bounds for modes of equal-weight Gaussian mixtures"
+    type: original-proof
+    relationship: other
+    note: >-
+      These statements were developed in the Lean project and are described
+      in the accompanying manuscript, Theorem 1.1(a)-(l). Priority is
+      unestablished.
+  - title: "Maximum number of modes of Gaussian mixtures"
+    authors: ["Carlos Améndola", "Alexander Engström", "Christian Haase"]
+    id: "https://arxiv.org/abs/1702.05066v3"
+    type: paper
+    location: "Conjecture 5 and Theorem 6"
+    relationship: background
+    note: >-
+      Records the Sturmfels conjecture m(d,k) = binom(k+d-1, d) and the
+      general-position lower bound. No result from this paper is assumed in
+      the proofs.
+  - title: "Sharp dimension growth of the maximal number of modes of Gaussian mixtures"
+    authors: ["Zhekai Pang"]
+    id: "https://arxiv.org/abs/2612.22240"
+    type: paper
+    location: "Theorem 1.1, Theorem 1.2, Lemma 2.1"
+    relationship: background
+    note: >-
+      Gives an unconditional binomial lower bound in every dimension. The
+      proofs here do not assume this paper; dimension lifting is proved
+      directly by a one-dimensional segment estimate.
+  - title: "At least seven modes in a heteroscedastic three-component bivariate Gaussian mixture"
+    authors: ["Yutaro Kabata", "Hirotaka Matsumoto", "Akifumi Okuno"]
+    id: "https://arxiv.org/abs/2608.01776v2"
+    type: paper
+    location: "Theorem 1"
+    relationship: background
+    note: >-
+      Prior counterexample at k = 3; the k = 3 seed here recovers the same
+      numerical bound. The proofs do not assume this paper.
+  - title: "Bounds on the number of modes of a Gaussian mixture density"
+    authors: ["H. D. Nguyen"]
+    id: "https://arxiv.org/abs/2605.15531"
+    type: paper
+    location: "Section 4"
+    relationship: background
+    note: >-
+      Comparison bounds L_bin and L_pp quoted in the tables and figures; the
+      comparisons are informal and not part of the formal statements.
+  - title: "A ridgeline correspondence criterion: the number of modes of a Gaussian mixture is finite"
+    authors: ["C. Améndola", "J. I. Rodriguez"]
+    id: "https://arxiv.org/abs/2608.28558"
+    type: paper
+    relationship: background
+    note: >-
+      Cited for finiteness of the critical points of a Gaussian mixture; used
+      only in the introduction, not in the proofs.
+  - title: "Unconditional finiteness of the number of critical points of Gaussian mixture densities"
+    authors: ["A. Okuno"]
+    id: "https://arxiv.org/abs/2608.30334"
+    type: paper
+    relationship: background
+    note: >-
+      Cited for finiteness of critical points; used only in the introduction,
+      not in the proofs.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Twelve existence statements about certified modes of equal-weight
+    Gaussian mixtures with arbitrary positive definite precision matrices:
+    direct-sum closure, dimension lifting, three planar seeds, two infinite
+    families, and four finite records. Lower bounds only; no upper bounds
+    and no claim of an exact maximum.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+fidelity:
+  divergences: >-
+    The Lean targets count distinct strict local maxima through an injection
+    with certified balls (HasCertifiedModes). The comparison with the
+    Sturmfels conjectured count, the bounds L_bin and L_pp of Nguyen, the
+    tables, figures, asymptotic remarks and historical discussion are
+    outside the formal statements.
+
+review:
+  status: agent-reviewed
+  reviewers: ["FIN (AI agent)", "adversarial paper referee (Gemini, AI agent, via Proof Finder)"]
+  notes: >-
+    FIN audited the mathematical argument, the Lean proof and the manuscript;
+    an adversarial referee audited the manuscript against Challenge.lean and
+    the Lean sources across several revision passes and approved the final
+    version. This describes automated checks before registry review; no
+    independent human peer review is claimed.
+
+automation:
+  methods:
+    - method: agent
+      framework: "Codex"
+      tool_setup: >-
+        Prepared the candidate prefix-bound construction and constants that
+        seeded the campaign. The candidate was independently audited and is
+        not trusted as evidence.
+    - method: agent
+      models: ["deepseek-v4.1-flash:1214", "gemini-4-neon"]
+      framework: "Hermes Agent and Proof Finder"
+      tool_setup: >-
+        Audited the candidate, formalized all twelve statements in Lean 4 on
+        top of Mathlib through a decomposed proof campaign (AI proof workers
+        plus an adversarial referee), ran the six-kernel comparator and
+        drafted and revised the accompanying manuscript. The complete model
+        history was not reconstructed.
+  notes: >-
+    David Tarkenton is the human author and responsible maintainer.
+    Substantial mathematical development, proof writing, drafting and
+    checking were automated. No separate human peer review is claimed.
+
+alignment:
+  statements:
+    - {source: "Theorem 1.1(a)", lean: GmmDirectSum.direct_sum_modes, module: Main, status: proved}
+    - {source: "Theorem 1.1(b)", lean: GmmDirectSum.dim_lift_modes, module: Main, status: proved}
+    - {source: "Theorem 1.1(c)", lean: GmmDirectSum.seed_2d_k2, module: Main, status: proved}
+    - {source: "Theorem 1.1(d)", lean: GmmDirectSum.seed_2d_k3, module: Main, status: proved}
+    - {source: "Theorem 1.1(e)", lean: GmmDirectSum.seed_2d_k5, module: Main, status: proved}
+    - {source: "Theorem 1.1(f)", lean: GmmDirectSum.gmm_modes_even_dim_7_pow, module: Main, status: proved}
+    - {source: "Theorem 1.1(g)", lean: GmmDirectSum.gmm_modes_odd_dim_7_pow, module: Main, status: proved}
+    - {source: "Theorem 1.1(h)", lean: GmmDirectSum.gmm_modes_even_dim_20_pow, module: Main, status: proved}
+    - {source: "Theorem 1.1(i)", lean: GmmDirectSum.gmm_modes_3d_k5_20, module: Main, status: proved}
+    - {source: "Theorem 1.1(j)", lean: GmmDirectSum.gmm_modes_4d_k5_21, module: Main, status: proved}
+    - {source: "Theorem 1.1(k)", lean: GmmDirectSum.gmm_modes_4d_k6_49, module: Main, status: proved}
+    - {source: "Theorem 1.1(l)", lean: GmmDirectSum.gmm_modes_4d_k10_400, module: Main, status: proved}

@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Main",
+  "theorem_names": [
+    "GmmDirectSum.direct_sum_modes",
+    "GmmDirectSum.dim_lift_modes",
+    "GmmDirectSum.seed_2d_k2",
+    "GmmDirectSum.seed_2d_k3",
+    "GmmDirectSum.seed_2d_k5",
+    "GmmDirectSum.gmm_modes_even_dim_7_pow",
+    "GmmDirectSum.gmm_modes_odd_dim_7_pow",
+    "GmmDirectSum.gmm_modes_even_dim_20_pow",
+    "GmmDirectSum.gmm_modes_3d_k5_20",
+    "GmmDirectSum.gmm_modes_4d_k5_21",
+    "GmmDirectSum.gmm_modes_4d_k6_49",
+    "GmmDirectSum.gmm_modes_4d_k10_400"
+  ],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "enable_nanoda": true
+}
