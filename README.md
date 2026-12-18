@@ -28,8 +28,10 @@ $k=5$ with 20 modes) the formal statements give, for every $r\ge1$:
 | $2r+1$ | $3r$ | $7^r$ |
 | $2r$ | $5r$ | $20^r$ |
 
-together with the finite records $(d,k,m)=(3,5,20)$, $(4,5,21)$, $(4,6,49)$ and
-$(4,10,400)$.
+together with the finite lower bounds $(d,k,m)=(3,5,20)$, $(4,5,21)$, $(4,6,49)$ and
+$(4,10,400)$: in each case the formal statement shows that at least $m$ modes
+are attained in dimension $d$ with $k$ equal-weight components. No claim is made
+that these improve the best known bounds in the equal-weight setting.
 
 ## Statements to inspect
 
@@ -41,8 +43,11 @@ modules live under [Lemmas/](Lemmas).
 
 The twelve formal statements are Theorem 1.1(a)-(l) of the paper: direct-sum
 closure, dimension lifting, the three planar seeds, two infinite families, and
-the four finite records. All Lean sources use Lean's module system and contain
-no `sorry`.
+the four finite lower bounds. All Lean sources use Lean's module system.
+`Main.lean` and its supporting proof modules under [Lemmas/](Lemmas) contain no
+`sorry`; the only `sorry` bodies in the repository are the twelve deliberate
+placeholders in [Challenge.lean](Challenge.lean), which state the theorems for
+Comparator and are proved in `Main`.
 
 ## Scope and sources
 
@@ -62,9 +67,13 @@ Tarkenton's preprint *Triple concurrence and the failure of the planar Gaussian
 mixture mode conjecture* (2026) gives a five-component pentagonal construction
 with twenty modes. The $k=3$ and $k=5$ seeds here are independent certified
 constructions achieving the same counts. The proofs here do not assume any of
-these papers. Original contributions of this submission are the direct-sum and
+these papers. The contributions of this formalization are the direct-sum and
 lift closure rules with explicit certificates, the certified-ball treatment of
-the three planar seeds, and the derived infinite families and finite records.
+the three planar seeds, and the derived infinite families and finite lower
+bounds, all machine-checked in Lean. Their novelty is unknown: no literature
+comparison establishing priority for the closure rules or their consequences
+has been carried out, in particular against prior dimension-lifting and
+product constructions, so no originality claim is made.
 
 ## Reproduce the checks
 
@@ -77,8 +86,8 @@ lake build
 lake comparator --paranoid
 ```
 
-The twelve deliberate `sorry` bodies in Challenge are expected. The solution
-and its supporting modules have none. Each proved theorem uses only `propext`,
+The twelve deliberate `sorry` bodies in `Challenge.lean` are expected. `Main.lean`
+and its supporting modules under `Lemmas/` have none. Each proved theorem uses only `propext`,
 `Classical.choice` and `Quot.sound`. Local replay passed with NanoDa, Lean
 paranoid, lean4lean, con-leche, con-ron and Lean default.
 See [VERIFICATION.md](VERIFICATION.md) for the local results.

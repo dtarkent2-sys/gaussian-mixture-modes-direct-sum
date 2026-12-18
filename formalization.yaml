@@ -10,8 +10,11 @@ project:
     component or mode count. Three certified planar seeds (k=2 with 3 modes,
     k=3 with 7 modes, k=5 with 20 modes) then give 7^r modes in dimensions
     2r and 2r+1 on 3r components and 20^r modes in dimension 2r on 5r
-    components for every r >= 1, together with the finite records (3,5,20),
-    (4,5,21), (4,6,49) and (4,10,400).
+    components for every r >= 1, together with the finite lower bounds
+    (d,k,m) = (3,5,20), (4,5,21), (4,6,49) and (4,10,400), each showing that
+    at least m modes are attained in dimension d with k equal-weight
+    components. No claim is made that these improve the best known bounds
+    in the equal-weight setting.
   authors: ["David Tarkenton"]
   license: Apache-2.0
   responsible_maintainers: ["David Tarkenton"]
@@ -64,10 +67,13 @@ sources:
       different construction: exact regular-pentagon normals, offset 313/200,
       shift 30, M = 5 * 10^10, with four 5-point orbits of certified balls,
       and independently re-proves the twenty-mode count without assuming the
-      preprint. Original contributions of this submission: the direct-sum
-      closure (additive components, multiplicative certified modes), the
+      preprint. Contributions of this formalization: the direct-sum closure
+      (additive components, multiplicative certified modes), the
       dimension-lift closure, the certified-ball treatment of the three
-      planar seeds, and the derived infinite families and finite records.
+      planar seeds, and the derived infinite families and finite lower
+      bounds. Their novelty is unknown; no literature comparison
+      establishing priority over prior dimension-lifting or product
+      constructions has been carried out, and no originality is claimed.
   - title: "Bounds on the number of modes of a Gaussian mixture density"
     authors: ["H. D. Nguyen"]
     id: "https://arxiv.org/abs/2605.15531"
@@ -105,13 +111,18 @@ status:
     Seven statements assert lower bounds on the number of distinct strict
     local maxima (HasAtLeastModes): two infinite families (7^r modes in
     dimensions 2r and 2r+1 on 3r components, and 20^r modes in dimension 2r
-    on 5r components) and four finite records (3,5,20), (4,5,21), (4,6,49)
-    and (4,10,400). Their proofs construct certified modes, but the
+    on 5r components) and four finite lower bounds (3,5,20), (4,5,21),
+    (4,6,49) and (4,10,400). Their proofs construct certified modes, but the
     statements themselves require only distinct strict local maxima. Lower
-    bounds only; no upper bounds and no claim of an exact maximum. Original
-    contributions: the direct-sum and lift closure rules with explicit
+    bounds only; no upper bounds, no claim of an exact maximum, and no claim
+    of improving prior equal-weight bounds. Contributions of this
+    formalization: the direct-sum and lift closure rules with explicit
     certificates, the certified-ball treatment of the three planar seeds,
-    and the derived infinite families and finite records.
+    and the derived infinite families and finite lower bounds; their
+    novelty is unknown and no originality is claimed. sorry_count refers to
+    Main.lean and its supporting modules under Lemmas/; Challenge.lean
+    deliberately contains twelve sorry placeholders that state the
+    theorems for Comparator.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
