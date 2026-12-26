@@ -2,7 +2,9 @@
 
 **David Tarkenton** · December 2026
 
-**Manuscript:** David Tarkenton, *Direct-Sum Closure and Higher-Dimensional Lower Bounds for Modes of Equal-Weight Gaussian Mixtures*, December 2026 (not included in this snapshot) · [Lean statements](Challenge.lean) · [Proofs](Main.lean)
+[Read the paper (PDF, 24 pages)](paper.pdf) · [Lean statements](Challenge.lean) · [Proofs](Main.lean)
+
+The PDF preserves the December 2026 text. The finite examples it calls “records” are lower bounds. No claim of optimality or priority is intended.
 
 Lean 4.35.0 · Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` · [Code license (Apache-2.0)](LICENSE)
 
@@ -101,5 +103,6 @@ Agent and Proof Finder (an AI proof campaign with an adversarial AI manuscript
 referee). No independent human peer review is claimed. See
 [formalization.yaml](formalization.yaml) for attribution, sources and scope.
 
-The [Apache-2.0 license](LICENSE) covers the entire submitted snapshot. The
-manuscript is cited above but is not included in this snapshot.
+The [Apache-2.0 license](LICENSE) covers the Lean project.
+
+See [manuscript terms](LICENSE-paper.md) for the preprint. The code license is unchanged.
