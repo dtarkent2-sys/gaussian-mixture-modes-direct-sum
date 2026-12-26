@@ -2,7 +2,9 @@
 
 **David Tarkenton** · December 2026
 
-[Read the paper (PDF, 24 pages)](paper.pdf) · [Lean statements](Challenge.lean) · [Proofs](Main.lean)
+[Read the paper (PDF, 24 pages)](paper.pdf) · [Zenodo](https://zenodo.org/records/25646915) · [Lean statements](Challenge.lean) · [Proofs](Main.lean)
+
+Preprint DOI [10.5281/zenodo.25646915](https://doi.org/10.5281/zenodo.25646915)
 
 The PDF preserves the December 2026 text. The finite examples it calls “records” are lower bounds. No claim of optimality or priority is intended.
 
